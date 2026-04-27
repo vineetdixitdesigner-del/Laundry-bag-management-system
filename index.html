@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WashTrack – Laundry Bag Management System</title>
+  <meta name="description" content="WashTrack is a smart college laundry bag management system for students, staff, and admins to track orders and book slots."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- ===================== LOGIN PAGE ===================== -->
+  <div id="page-login" class="page active">
+    <div class="login-wrapper">
+      <div class="login-card">
+
+        <!-- Header -->
+        <div class="login-header">
+          <div class="login-logo">🧺</div>
+          <h1 class="brand-title">WashTrack</h1>
+          <p class="brand-subtitle">Laundry Bag Management System</p>
+        </div>
+
+        <div class="login-body">
+          <h2 class="login-heading">Welcome back</h2>
+          <p class="login-sub">Enter your college ID and password to continue</p>
+
+          <div class="form-group">
+            <label for="input-email" class="form-label">College ID / Email</label>
+            <div class="input-icon-wrapper">
+              <span class="input-icon">🪪</span>
+              <input type="text" id="input-email" class="form-input with-icon"
+                     placeholder="e.g. E21CS001@bennett.edu.in" autocomplete="username"/>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="input-password" class="form-label">Password</label>
+            <div class="input-icon-wrapper">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="input-password" class="form-input with-icon"
+                     placeholder="Enter your password" autocomplete="current-password"/>
+              <button class="toggle-pw" id="toggle-pw" aria-label="Toggle password visibility">👁</button>
+            </div>
+          </div>
+
+          <button class="btn-primary btn-full" id="btn-login">
+            <span id="login-btn-text">Login</span>
+          </button>
+
+          <p class="forgot-pw"><a href="#" id="forgot-link">Forgot password?</a></p>
+
+          <p class="register-link">Don't have an account? <a href="#" id="go-register">Register here</a></p>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== STUDENT DASHBOARD ===================== -->
+  <div id="page-student" class="page">
+    <div class="app-wrapper">
+      <div class="app-card">
+
+        <!-- Header -->
+        <div class="app-header">
+          <div class="header-left">
+            <h2 class="greeting" id="student-greeting">Hello, Rahul 👋</h2>
+            <p class="sub-greeting" id="student-room">Room 204, Block A</p>
+          </div>
+          <div class="avatar" id="student-avatar">RS</div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid" id="student-stats">
+          <div class="stat-card">
+            <span class="stat-number" id="stat-active">3</span>
+            <span class="stat-label">Active Orders</span>
+          </div>
+          <div class="stat-card green">
+            <span class="stat-number green" id="stat-ready">1</span>
+            <span class="stat-label">Ready to Pick</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number" id="stat-lifetime">12</span>
+            <span class="stat-label">Lifetime Items</span>
+          </div>
+        </div>
+
+        <!-- Active Orders -->
+        <div class="section-title">Active Orders</div>
+        <div class="orders-list" id="orders-list">
+          <!-- Injected by JS -->
+        </div>
+
+        <!-- Book Button -->
+        <button class="btn-primary btn-full mt-16" id="btn-book-slot">+ Book a New Slot</button>
+
+        <!-- Bottom nav -->
+        <nav class="bottom-nav">
+          <button class="nav-btn active" data-view="student">🏠 Home</button>
+          <button class="nav-btn" data-view="history">📋 History</button>
+          <button class="nav-btn" data-view="profile">👤 Profile</button>
+          <button class="nav-btn" data-view="logout" id="student-logout">🚪 Logout</button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== BOOK A SLOT ===================== -->
+  <div id="page-book" class="page">
+    <div class="app-wrapper">
+      <div class="app-card">
+
+        <!-- Header -->
+        <div class="app-header">
+          <button class="back-btn" id="back-from-book">← </button>
+          <h2 class="page-title">Book a Laundry Slot</h2>
+        </div>
+
+        <div class="book-body">
+          <!-- Date Picker -->
+          <div class="section-label">Select date</div>
+          <div class="date-strip" id="date-strip">
+            <!-- Injected by JS -->
+          </div>
+
+          <!-- Time Slots -->
+          <div class="section-label mt-16">Available slots</div>
+          <div class="slots-grid" id="slots-grid">
+            <!-- Injected by JS -->
+          </div>
+
+          <!-- Clothes List -->
+          <div class="section-label mt-16" style="margin-bottom: 2px;">Select clothes <span class="clothes-total-badge" id="clothes-total-badge">0 items</span></div>
+          <div style="font-size: .7rem; color: var(--gray-400); margin-bottom: 10px;">Max 10 big clothes and 5 small clothes (Under Garments, Socks, Hankey) per slot.</div>
+          <div class="clothes-list" id="clothes-list">
+            <!-- Injected by JS -->
+          </div>
+
+          <button class="btn-primary btn-full mt-16" id="btn-confirm-book">Confirm Booking</button>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== STAFF DASHBOARD ===================== -->
+  <div id="page-staff" class="page">
+    <div class="app-wrapper">
+      <div class="app-card">
+        <div class="app-header">
+          <div class="header-left">
+            <h2 class="greeting">Staff Panel 🧺</h2>
+            <p class="sub-greeting">Manage laundry processing</p>
+          </div>
+          <button class="logout-btn" id="staff-logout">Logout</button>
+        </div>
+
+        <div class="section-title">Pending Orders</div>
+        <div class="orders-list" id="staff-orders-list"></div>
+
+        <div class="section-title mt-16">Update Order Status</div>
+        <div class="status-updater">
+          <select class="form-input" id="staff-order-select"></select>
+          <select class="form-input mt-8" id="staff-status-select">
+            <option value="Dropped">Dropped</option>
+            <option value="Washed">Washed</option>
+            <option value="Dried">Dried</option>
+            <option value="Ready">Ready</option>
+          </select>
+          <button class="btn-primary btn-full mt-8" id="btn-update-status">Update Status</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== ADMIN PANEL ===================== -->
+  <div id="page-admin" class="page">
+    <div class="app-wrapper">
+      <div class="app-card">
+
+        <!-- Header -->
+        <div class="app-header">
+          <div class="header-left">
+            <h2 class="greeting">Admin Panel</h2>
+          </div>
+          <div class="toggle-group">
+            <button class="toggle-btn active" id="toggle-today">Today</button>
+            <button class="toggle-btn" id="toggle-week">Week</button>
+          </div>
+          <button class="logout-btn" id="admin-logout">Logout</button>
+        </div>
+
+        <!-- Admin Stats -->
+        <div class="stats-grid-4" id="admin-stats">
+          <div class="stat-card">
+            <span class="stat-number blue" id="admin-total">48</span>
+            <span class="stat-label">Total Orders</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number orange" id="admin-pending">12</span>
+            <span class="stat-label">Pending</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number green" id="admin-completed">29</span>
+            <span class="stat-label">Completed</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number red" id="admin-overdue">7</span>
+            <span class="stat-label">Overdue</span>
+          </div>
+        </div>
+
+        <!-- Live Queue -->
+        <div class="section-title">Live Order Queue</div>
+        <div class="table-wrapper">
+          <table class="order-table" id="admin-queue-table">
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>Student</th>
+                <th>Items</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="admin-queue-body">
+              <!-- Injected by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Admin Actions -->
+        <div class="admin-actions">
+          <button class="btn-outline" id="btn-alerts">🔔 Send Alerts</button>
+          <button class="btn-primary" id="btn-export">Export Report</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== REGISTER PAGE ===================== -->
+  <div id="page-register" class="page">
+    <div class="login-wrapper">
+      <div class="login-card">
+
+        <!-- Header -->
+        <div class="login-header">
+          <div class="login-logo">🎓</div>
+          <h1 class="brand-title">WashTrack</h1>
+          <p class="brand-subtitle">Create your student account</p>
+        </div>
+
+        <div class="login-body">
+          <h2 class="login-heading">Create Account</h2>
+          <p class="login-sub">Fill in the details below to register as a student</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-name" class="form-label">Full Name</label>
+              <div class="input-icon-wrapper">
+                <span class="input-icon">👤</span>
+                <input type="text" id="reg-name" class="form-input with-icon" placeholder="e.g. Rahul Sharma"/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="reg-room" class="form-label">Room & Block</label>
+              <div class="input-icon-wrapper">
+                <span class="input-icon">🏠</span>
+                <input type="text" id="reg-room" class="form-input with-icon" placeholder="e.g. Room 204, Block A"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-id" class="form-label">College ID / Email</label>
+            <div class="input-icon-wrapper">
+              <span class="input-icon">🪪</span>
+              <input type="text" id="reg-id" class="form-input with-icon" placeholder="e.g. E21CS001@bennett.edu.in"/>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-password" class="form-label">Password</label>
+            <div class="input-icon-wrapper">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="reg-password" class="form-input with-icon" placeholder="Minimum 6 characters"/>
+              <button class="toggle-pw" id="toggle-reg-pw" aria-label="Toggle password">👁</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-confirm" class="form-label">Confirm Password</label>
+            <div class="input-icon-wrapper">
+              <span class="input-icon">✅</span>
+              <input type="password" id="reg-confirm" class="form-input with-icon" placeholder="Re-enter your password"/>
+            </div>
+          </div>
+
+          <!-- Password strength -->
+          <div class="strength-bar-wrap" id="strength-wrap">
+            <div class="strength-bar" id="strength-bar"></div>
+          </div>
+          <p class="strength-label" id="strength-label"></p>
+
+          <button class="btn-primary btn-full mt-8" id="btn-register">
+            <span id="reg-btn-text">Create Account</span>
+          </button>
+
+          <p class="register-link mt-8">Already have an account? <a href="#" id="go-login">Login here</a></p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST ===================== -->
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <!-- ===================== MODAL: Booking Confirm ===================== -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-icon">✅</div>
+      <h3 class="modal-title">Booking Confirmed!</h3>
+      <p class="modal-body" id="modal-msg">Your laundry slot has been booked successfully.</p>
+      <button class="btn-primary btn-full mt-16" id="modal-close">Done</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
